@@ -1,4 +1,3 @@
-# models.py
 from sqlalchemy import (
     create_engine, Column, Integer, String, Enum, DateTime, ForeignKey
 )
@@ -9,14 +8,11 @@ from datetime import datetime
 
 Base = declarative_base()
 
-
-# Enum de operações
 class OperationType(enum.Enum):
     debit = "debit"
     credit = "credit"
 
 
-# Tabela accounts
 class Account(Base):
     __tablename__ = "accounts"
 
@@ -24,11 +20,8 @@ class Account(Base):
     name = Column(String, nullable=False)
     email = Column(String, nullable=False)
 
-    # relação com operations
     operations = relationship("Operation", back_populates="account")
 
-
-# Tabela operations
 class Operation(Base):
     __tablename__ = "operations"
 
@@ -42,10 +35,6 @@ class Operation(Base):
 
 
 def get_engine():
-    """
-    Retorna o engine de conexão com o banco PostgreSQL.
-    Ajuste as credenciais conforme seu ambiente local.
-    """
     DB_USER = "postgres"
     DB_PASSWORD = "postgres"
     DB_HOST = "localhost"
