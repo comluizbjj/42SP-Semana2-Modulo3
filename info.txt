@@ -1,0 +1,30 @@
+Documentando via DocString as funçoes
+    1 = python3
+    2 = from "NomeArquivo" import "NomeFuncao"
+    2 = 'NomeFuncao'.__doc__
+
+Criação de maquina virtual
+    = python3 -m venv virtual_env
+
+Ativação da maquina Virtual
+    = source virtual_env/bin/activate
+
+Instalação da biblioteca
+    = pip install (cowsay, mypy,ruff)
+
+Sair da maquina virtual
+    = deactivate
+
+Comentar todo fonte selecionado
+    = Control + K + C
+
+Descomentar todo fonte selecionado
+    = Control + K + U
+
+
+
+Comandos:
+ruff format arquivo.py = formatar todo o fonte
+ruff check  =  verifica problemas no estilo em arquivos python.
+
+'--verbose' = detalhamento do pytest
