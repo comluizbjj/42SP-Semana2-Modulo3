@@ -28,3 +28,22 @@ ruff format arquivo.py = formatar todo o fonte
 ruff check  =  verifica problemas no estilo em arquivos python.
 
 '--verbose' = detalhamento do pytest
+
+
+
+✅ 5. Teste com curl
+
+Depois de rodar o servidor:
+
+uvicorn api:app --reload
+
+
+Teste com:
+
+curl -d '{"id":1,"name":"João","email":"joao@example.com"}' \ -H "Content-Type: application/json" \ -X PUT http://127.0.0.1:8000/accounts
+
+curl -d '{"id":4,"name":"cintia","email":"cintia@gmail.com"}' \
+     -H "Content-Type: application/json" \
+     -X PUT http://127.0.0.1:8000/accounts     
+
+curl -d '{"id":4,"name":"cintia","email":"cintia@gmail.com"}' \     -H "Content-Type: application/json" \     -X PUT http://127.0.0.1:8000/accounts     

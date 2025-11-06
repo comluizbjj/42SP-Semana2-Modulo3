@@ -1,4 +1,3 @@
-# test_api.py
 import pytest
 from fastapi.testclient import TestClient
 from api import app
@@ -27,7 +26,7 @@ def test_create_account_success():
 
 
 def test_create_account_conflict():
-    payload = {"id": 1, "name": "Maria", "email": "maria@example.com"}
+    payload = {"id": 1, "name": "Joao", "email": "Joao@example.com"}
     # cria primeiro
     client.put("/accounts", json=payload)
     # tenta criar novamente com mesmo id
