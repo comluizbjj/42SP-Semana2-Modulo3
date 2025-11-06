@@ -44,23 +44,23 @@ def test_get_account_not_found():
     assert response.status_code == 404
 
 
-# def test_get_account_with_operations():
-#     db = SessionLocal()
-#     acc = Account(id=1, name="Maria", email="maria@example.com")
-#     db.add(acc)
-#     db.commit()
-#     db.refresh(acc)
+def test_get_account_with_operations():
+    db = SessionLocal()
+    acc = Account(id=1, name="Maria", email="maria@example.com")
+    db.add(acc)
+    db.commit()
+    db.refresh(acc)
 
 
-#     op = Operation(account_id=acc.id, operation=OperationType.deposit, amount=100)
-#     db.add(op)
-#     db.commit()
-#     db.refresh(op)
-#     db.close()
+    op = Operation(account_id=acc.id, operation=OperationType.credit, amount=100)
+    db.add(op)
+    db.commit()
+    db.refresh(op)
+    db.close()
 
-#     response = client.get("/accounts/1")
-#     assert response.status_code == 200
-#     data = response.json()
-#     assert data["id"] == 1
-#     assert len(data["operations"]) == 1
-#     assert data["operations"][0]["value"] == 100
+    response = client.get("/accounts/1")
+    assert response.status_code == 200
+    data = response.json()
+    assert data["id"] == 1
+    assert len(data["operations"]) == 1
+    assert data["operations"][0]["amount"] == 100
