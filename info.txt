@@ -47,3 +47,23 @@ curl -d '{"id":4,"name":"cintia","email":"cintia@gmail.com"}' \
      -X PUT http://127.0.0.1:8000/accounts     
 
 curl -d '{"id":4,"name":"cintia","email":"cintia@gmail.com"}' \     -H "Content-Type: application/json" \     -X PUT http://127.0.0.1:8000/accounts     
+
+
+
+Exercicio 04
+
+Testar localmente
+
+1. Crie o ambiente e instale as dependências:
+
+pip install fastapi uvicorn sqlalchemy psycopg2-binary python-dotenv pytest pydantic
+
+
+2.Suba a API:
+
+uvicorn api:app --reload
+
+
+3.Execute os testes:
+
+pytest -v
