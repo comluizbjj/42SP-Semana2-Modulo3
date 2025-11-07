@@ -28,7 +28,12 @@ client = TestClient(app)
 @pytest.fixture
 def setup_account():
     db = TestingSessionLocal()
-    account = Account(id=1, name="Teste", email="teste@example.com")
+    # limpa o conteúdo das tabelas antes de cada teste
+    db.query(Operation).delete()
+    db.query(Account).delete()
+    db.commit()
+
+    account = Account(name="Teste", email="teste@example.com")
     db.add(account)
     db.commit()
     db.refresh(account)

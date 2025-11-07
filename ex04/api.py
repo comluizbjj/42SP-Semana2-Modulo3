@@ -6,7 +6,7 @@ from schemas import OperationCreate, OperationSchema
 
 Base.metadata.create_all(bind=engine)
 
-app = FastAPI()  # <-- ESSA LINHA É ESSENCIAL
+app = FastAPI()
 
 def get_db():
     db = SessionLocal()
@@ -39,6 +39,8 @@ def get_operations(account_id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail="Account not found")
 
     operations = db.query(Operation).filter(Operation.account_id == account_id).all()
+
     if not operations:
         return Response(status_code=status.HTTP_204_NO_CONTENT)
     return operations
+
