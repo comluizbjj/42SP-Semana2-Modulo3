@@ -25,8 +25,8 @@ class Operation(Base):
 
     id = Column(Integer, primary_key=True)
     account_id = Column(Integer, ForeignKey("accounts.id"))
-    operation = Column(Enum(OperationType)) # estava type
-    amount = Column(Integer) #estava value
+    operation = Column(Enum(OperationType)) 
+    amount = Column(Integer) 
     created_at = Column(DateTime, default=datetime.utcnow)
 
     account = relationship("Account", back_populates="operations")
