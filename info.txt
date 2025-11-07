@@ -74,7 +74,7 @@ Exercicio 1
 
     Verificar se a imagem esta ativa 
     - docker ps
-    Se nescessaro statar a imagem
+    Se nescessaro iniciar a imagem
     - docker start postgres
 
     Atraves do pgAdmin deletar as bases para validar Criação
@@ -87,5 +87,15 @@ Exercicio 1
 
 Exercicio 2
 
+    Executar o servidor
+    - uvicorn api:app --reload
 
+    Acessar o Swagger e validar as operações
+    - http://127.0.0.1:8000/docs
+
+    ou pela linha de Comandos
+    - curl -d 'SEU JSON' -X PUT /accounts
+
+    Validar o TDD
+    - pytest test_api.py -v
 
