@@ -67,3 +67,25 @@ uvicorn api:app --reload
 3.Execute os testes:
 
 pytest -v
+
+
+
+Exercicio 1
+
+    Verificar se a imagem esta ativa 
+    - docker ps
+    Se nescessaro statar a imagem
+    - docker start postgres
+
+    Atraves do pgAdmin deletar as bases para validar Criação
+    - drop table public.operations
+    - drop table public.accounts
+
+    Cria a tabela e verifica a criação atraves de script
+    - python3 build_tables.py
+    - python3 check_tables.py
+
+Exercicio 2
+
+
+

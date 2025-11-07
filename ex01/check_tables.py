@@ -1,4 +1,3 @@
-# check_tables.py
 from sqlalchemy import inspect
 from models import get_engine
 
@@ -13,7 +12,8 @@ def check_tables():
     if not tables:
         print("⚠️ Nenhuma tabela encontrada no banco de dados.")
     else:
-        print(f"✅ Tabelas encontradas ({len(tables)}):")
+        print(f"✅ Qtd Tabelas encontradas = {len(tables)}:")
+        print("   Nomes das bases abaixo:")
         for t in tables:
             print(f"   • {t}")
 

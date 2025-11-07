@@ -1,6 +1,5 @@
-# build_tables.py
 from models import Base, get_engine
-
+""" Conexão com o banco de dados e criação das bases caso não exista. """
 def build_tables():
     engine = get_engine()
     print("Conectando ao banco de dados...")
