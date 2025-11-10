@@ -69,6 +69,9 @@ uvicorn api:app --reload
 pytest -v
 
 
+Ativação da maquina Virtual
+    = source virtual_env/bin/activate
+
 
 Exercicio 1
 
@@ -85,7 +88,7 @@ Exercicio 1
     - python3 build_tables.py
     - python3 check_tables.py
 
-Exercicio 2
+Exercicio 2, 3, 4 e 5
 
     Executar o servidor
     - uvicorn api:app --reload
@@ -98,4 +101,20 @@ Exercicio 2
 
     Validar o TDD
     - pytest test_api.py -v
+
+
+Apoio
+
+SELECT * FROM public.accounts
+ORDER BY id ASC 
+
+SELECT * FROM public.operations
+ORDER BY id ASC 
+
+delete from public.accounts
+
+
+delete from public.operations
+
+
 
